@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; background: #0c0d0f; }
+body { margin: 0; min-width: 320px; background: #0c0d0f; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; }
+* { box-sizing: border-box; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #d8ff63; outline-offset: 4px; }
+
+.hero-grid { background-image: linear-gradient(rgba(242, 240, 235, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 240, 235, 0.06) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 72%); }
+.hero-grain { opacity: .28; background-image: radial-gradient(circle, rgba(242, 240, 235, .48) .6px, transparent .7px); background-size: 5px 5px; mask-image: linear-gradient(to bottom, black, transparent 84%); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 680ms cubic-bezier(.2,.65,.3,1), transform 680ms cubic-bezier(.2,.65,.3,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.project-art { position: relative; height: 280px; overflow: hidden; border-radius: 1rem; transition: transform 500ms cubic-bezier(.2,.65,.3,1); }
+.group:hover .project-art { transform: translateY(-5px); }
+.volt-art { background: #d8ff63; color: #0c0d0f; }
+.volt-art::before { position: absolute; inset: 0; content: ''; opacity: .42; background-image: linear-gradient(rgba(12,13,15,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(12,13,15,.15) 1px, transparent 1px); background-size: 16px 16px; }
+.volt-copy { position: absolute; left: 1.25rem; bottom: 3.5rem; z-index: 1; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; line-height: .76; letter-spacing: -.09em; }
+.volt-orb { position: absolute; right: -1.8rem; top: 3.5rem; height: 12rem; width: 12rem; border-radius: 50%; border: 18px solid #0c0d0f; box-shadow: inset 0 0 0 1px rgba(216,255,99,.35); transition: transform 600ms cubic-bezier(.2,.65,.3,1); }
+.group:hover .volt-orb { transform: rotate(35deg) scale(1.12); }
+
+.wombags-art { background: #161b1b; }
+.wombags-art::after { position: absolute; inset: 0; content: ''; opacity: .35; background: radial-gradient(circle at 80% 22%, #ff9e54, transparent 24%), linear-gradient(135deg, transparent 55%, rgba(255,255,255,.05) 55%); }
+.bag { position: absolute; bottom: -2rem; width: 7rem; border-radius: 1.5rem 1.5rem .35rem .35rem; background: linear-gradient(115deg, #ffb26c, #e96728); box-shadow: inset -14px 0 20px rgba(94,24,0,.22), 8px 11px 22px rgba(0,0,0,.35); transform: rotate(-8deg); }
+.bag::before { position: absolute; left: 20%; top: -1rem; height: 1.5rem; width: 60%; content: ''; border: 3px solid #ff9d55; border-bottom: 0; border-radius: 1rem 1rem 0 0; }
+.bag-one { right: 6%; height: 12rem; z-index: 3; }.bag-two { right: 27%; height: 9.5rem; z-index: 2; transform: rotate(10deg); opacity: .76; }.bag-three { right: 43%; height: 7rem; z-index: 1; transform: rotate(-18deg); opacity: .45; }
+.group:hover .bag-one { transform: rotate(-3deg) translateY(-7px); }.group:hover .bag-two { transform: rotate(14deg) translateY(-3px); }
+
+.loan-art { background: #eaf2ff; }
+.loan-art::before { position: absolute; right: -20%; top: -30%; height: 15rem; width: 15rem; content: ''; border-radius: 50%; background: #cce1ff; }
+.loan-window { position: absolute; left: 1.25rem; top: 4rem; z-index: 1; width: min(64%, 13rem); border: 1px solid rgba(51,65,85,.12); border-radius: .75rem; background: rgba(255,255,255,.9); padding: .85rem; box-shadow: 0 13px 28px rgba(53,94,160,.14); transition: transform 500ms cubic-bezier(.2,.65,.3,1); }
+.group:hover .loan-window { transform: translateY(-5px) rotate(-1deg); }
+.contact-rings::after { position: absolute; inset: 10%; content: ''; border: 1px solid rgba(12,13,15,.12); border-radius: inherit; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.reveal, .project-art, .volt-orb, .bag, .loan-window { transition: none; }.reveal { opacity: 1; transform: none; } }
